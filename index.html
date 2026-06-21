@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>С Днём Рождения, Бусик! 🎉</title>
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #fce4ec, #f8bbd0);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            padding: 16px;
+            touch-action: manipulation;
+        }
+
+        /* ---------- КАРТОЧКА-БАБЛ ---------- */
+        .bubble-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px;
+            box-shadow:
+                0 20px 60px rgba(233, 30, 99, 0.20),
+                0 8px 24px rgba(233, 30, 99, 0.10),
+                inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            padding: 40px 32px 48px;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            overflow: visible;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bubble-card::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 48px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 0 0 0 40px;
+            box-shadow: -4px 8px 16px rgba(233, 30, 99, 0.08);
+            border-left: 2px solid rgba(255, 255, 255, 0.5);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ---------- ДЕКОРАТИВНЫЕ ПУЗЫРЬКИ ---------- */
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 40px;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(244, 143, 177, 0.20));
+            box-shadow: inset 0 -4px 8px rgba(233, 30, 99, 0.08);
+            animation: float 8s infinite alternate ease-in-out;
+        }
+
+        .bubble:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: -10px;
+            right: -10px;
+            animation-duration: 10s;
+        }
+        .bubble:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            bottom: 30px;
+            left: -15px;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+        .bubble:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            top: 40%;
+            right: -8px;
+            animation-duration: 6s;
+            animation-delay: 2s;
+        }
+        .bubble:nth-child(4) {
+            width: 20px;
+            height: 20px;
+            bottom: 60%;
+            left: 10%;
+            animation-duration: 9s;
+            animation-delay: 0.5s;
+        }
+        .bubble:nth-child(5) {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: -20px;
+            animation-duration: 11s;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(12px, -16px) scale(1.04);
+            }
+        }
+
+        /* ---------- СТИКЕР С КОТЁНКОМ (первый, смещён правее) ---------- */
+        .sticker {
+            position: absolute;
+            top: 20px;
+            right: -6px;
+            z-index: 10;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+        }
+
+        .kitty {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            font-size: 3.8rem;
+            line-height: 1;
+            display: block;
+            animation: kitty-sway 2.4s infinite alternate ease-in-out;
+            transform-origin: bottom right;
+            filter: drop-shadow(0 4px 8px rgba(233, 30, 99, 0.20));
+        }
+
+        @keyframes kitty-sway {
+            0% {
+                transform: rotate(-4deg) scale(1);
+            }
+            100% {
+                transform: rotate(6deg) scale(1.08);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.6rem;
+            bottom: 30px;
+            right: 30px;
+            opacity: 0;
+            animation: kiss-fly 2.8s infinite ease-out;
+            filter: drop-shadow(0 2px 4px rgba(233, 30, 99, 0.3));
+        }
+
+        .heart:nth-child(2) {
+            animation-delay: 0.0s;
+            font-size: 1.4rem;
+        }
+        .heart:nth-child(3) {
+            animation-delay: 0.6s;
+            font-size: 1.8rem;
+        }
+        .heart:nth-child(4) {
+            animation-delay: 1.2s;
+            font-size: 1.2rem;
+        }
+        .heart:nth-child(5) {
+            animation-delay: 1.8s;
+            font-size: 2.0rem;
+        }
+        .heart:nth-child(6) {
+            animation-delay: 2.4s;
+            font-size: 1.5rem;
+        }
+
+        @keyframes kiss-fly {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.4);
+            }
+            15% {
+                opacity: 1;
+                transform: translate(-8px, -16px) scale(1);
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-40px, -90px) scale(1.4) rotate(15deg);
+            }
+        }
+
+        /* ---------- ВТОРОЙ КОТИК (слева от таймера) ---------- */
+        .kitty-side {
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3.4rem;
+            line-height: 1;
+            animation: kitty-float 3s infinite alternate ease-in-out;
+            filter: drop-shadow(0 4px 12px rgba(233, 30, 99, 0.25));
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        @keyframes kitty-float {
+            0% {
+                transform: translateY(-50%) scale(1) rotate(-5deg);
+            }
+            100% {
+                transform: translateY(-60%) scale(1.08) rotate(5deg);
+            }
+        }
+
+        /* ---------- ВЫДЕЛЕНИЕ ВАЖНЫХ СЛОВ ---------- */
+        .highlight {
+            color: #d81b60;
+            font-weight: 700;
+            text-shadow: 0 1px 4px rgba(233, 30, 99, 0.15);
+        }
+
+        /* ---------- ТЕКСТ (центрирован) ---------- */
+        .greeting {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 8px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .greeting p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #4a1a2c;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ---------- ТАЙМЕР ---------- */
+        .timer-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px 0 10px;
+            width: 100%;
+            padding: 0 30px;
+        }
+
+        .timer-display {
+            font-family: 'Orbitron', 'Courier New', monospace;
+            font-size: 4.2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #880e4f;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 12px 32px;
+            border-radius: 40px;
+            box-shadow:
+                inset 0 2px 8px rgba(233, 30, 99, 0.12),
+                0 8px 24px rgba(233, 30, 99, 0.10);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            min-width: 220px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timer-display.hidden {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+        }
+
+        /* ---------- КНОПКА И ТЕКСТ ПОСЛЕ НАЖАТИЯ ---------- */
+        .btn-start-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .btn-start-wrapper.active {
+            pointer-events: auto;
+        }
+
+        .btn-start {
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 14px 48px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(145deg, #f06292, #ec407a);
+            color: #fff;
+            cursor: pointer;
+            box-shadow:
+                0 12px 32px rgba(233, 30, 99, 0.35),
+                0 4px 12px rgba(233, 30, 99, 0.20);
+            transition: all 0.25s ease;
+            transform: scale(0);
+            opacity: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.10);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            touch-action: manipulation;
+        }
+
+        .btn-start.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05);
+            box-shadow: 0 16px 40px rgba(233, 30, 99, 0.40);
+            background: linear-gradient(145deg, #f06292, #d81b60);
+        }
+
+        .btn-start:active {
+            transform: scale(0.96);
+        }
+
+        .start-message {
+            display: none;
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #880e4f;
+            text-shadow: 0 2px 8px rgba(233, 30, 99, 0.15);
+            padding: 14px 0;
+            letter-spacing: 1px;
+            animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .start-message.show {
+            display: block;
+        }
+
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- СООБЩЕНИЕ ПОСЛЕ НАЖАТИЯ (нижний блок) ---------- */
+        .quest-message {
+            position: relative;
+            z-index: 2;
+            margin-top: 16px;
+            padding: 20px 24px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 28px rgba(233, 30, 99, 0.10);
+            transform: scale(0.92) translateY(12px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #3e1a2c;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+        }
+
+        .quest-message.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ---------- АДАПТИВ ---------- */
+        @media (max-width: 600px) {
+            .bubble-card {
+                padding: 28px 18px 40px;
+                border-radius: 30px;
+            }
+            .bubble-card::after {
+                left: 28px;
+                width: 30px;
+                height: 30px;
+                bottom: -14px;
+                border-radius: 0 0 0 30px;
+            }
+            .bubbles {
+                border-radius: 30px;
+            }
+
+            .greeting p {
+                font-size: 1.05rem;
+            }
+
+            .sticker {
+                top: 16px;
+                right: -4px;
+                width: 64px;
+                height: 64px;
+            }
+            .kitty {
+                font-size: 3rem;
+            }
+            .heart {
+                font-size: 1.2rem !important;
+                bottom: 24px;
+                right: 24px;
+            }
+            .heart:nth-child(3) {
+                font-size: 1.4rem !important;
+            }
+            .heart:nth-child(5) {
+                font-size: 1.6rem !important;
+            }
+
+            .kitty-side {
+                font-size: 2.8rem;
+                left: -10px;
+            }
+
+            .timer-wrapper {
+                padding: 0 20px;
+            }
+            .timer-display {
+                font-size: 3rem;
+                padding: 10px 20px;
+                min-width: 160px;
+                letter-spacing: 4px;
+                border-radius: 30px;
+            }
+            .btn-start {
+                font-size: 1.6rem;
+                padding: 12px 32px;
+                border-radius: 30px;
+            }
+            .start-message {
+                font-size: 1.8rem;
+            }
+            .quest-message {
+                font-size: 1rem;
+                padding: 16px 18px;
+                border-radius: 30px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .bubble-card {
+                padding: 20px 14px 36px;
+                border-radius: 24px;
+            }
+            .bubble-card::after {
+                border-radius: 0 0 0 24px;
+            }
+            .bubbles {
+                border-radius: 24px;
+            }
+            .greeting p {
+                font-size: 0.95rem;
+            }
+            .sticker {
+                top: 12px;
+                right: -2px;
+                width: 52px;
+                height: 52px;
+            }
+            .kitty {
+                font-size: 2.4rem;
+            }
+            .heart {
+                font-size: 1rem !important;
+                bottom: 20px;
+                right: 20px;
+            }
+            .heart:nth-child(3) {
+                font-size: 1.2rem !important;
+            }
+            .heart:nth-child(5) {
+                font-size: 1.3rem !important;
+            }
+
+            .kitty-side {
+                font-size: 2.2rem;
+                left: -5px;
+            }
+
+            .timer-wrapper {
+                padding: 0 12px;
+            }
+            .timer-display {
+                font-size: 2.4rem;
+                min-width: 130px;
+                padding: 8px 14px;
+                letter-spacing: 2px;
+                border-radius: 24px;
+            }
+            .btn-start {
+                font-size: 1.3rem;
+                padding: 10px 24px;
+                border-radius: 24px;
+            }
+            .start-message {
+                font-size: 1.4rem;
+            }
+            .quest-message {
+                font-size: 0.9rem;
+                padding: 14px 12px;
+                border-radius: 24px;
+            }
+        }
+
+        @media (hover: none) {
+            .btn-start:hover {
+                transform: none;
+                box-shadow: 0 12px 32px rgba(233, 30, 99, 0.35);
+                background: linear-gradient(145deg, #f06292, #ec407a);
+            }
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="bubble-card">
+        <!-- декоративные пузырьки -->
+        <div class="bubbles">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+        </div>
+
+        <!-- СТИКЕР С КОТЁНКОМ (первый, смещён правее) -->
+        <div class="sticker" aria-hidden="true">
+            <span class="kitty">🐱</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+        </div>
+
+        <!-- ТЕКСТ ПОЗДРАВЛЕНИЯ (верхний) – с заменённой фразой и смайликом -->
+        <div class="greeting">
+            <p>
+                <span class="highlight">Бусик, совсем скоро у тебя день рождения!</span><br />
+                Милые котятки очень старались и приготовили для тебя небольшой
+                <span class="highlight">квест</span>, но приступить ты к нему сможешь,
+                когда закончится <span class="highlight">таймер</span> 😉
+            </p>
+        </div>
+
+        <!-- ТАЙМЕР + ВТОРОЙ КОТИК СЛЕВА -->
+        <div class="timer-wrapper">
+            <span class="kitty-side" aria-hidden="true">😻</span>
+
+            <div class="timer-display" id="timerDisplay">--:--:--</div>
+
+            <div class="btn-start-wrapper" id="btnWrapper">
+                <button class="btn-start" id="btnStart">Начать</button>
+                <div class="start-message" id="startMessage">Ура, пора приступать!</div>
+            </div>
+        </div>
+
+        <!-- СООБЩЕНИЕ ПОСЛЕ НАЖАТИЯ (нижний текст) -->
+        <div class="quest-message" id="questMessage">
+            Для прохождения тебе понадобится
+            <span class="highlight">камера</span>, чтобы сканировать
+            <span class="highlight">Qr-коды</span>.<br />
+            ❤️ Первый находится у <span class="highlight">Коти</span> ❤️
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const timerDisplay = document.getElementById('timerDisplay');
+            const btnWrapper = document.getElementById('btnWrapper');
+            const btnStart = document.getElementById('btnStart');
+            const startMessage = document.getElementById('startMessage');
+            const questMessage = document.getElementById('questMessage');
+
+            // Целевая дата: 12 августа 2026 года, 00:00
+            const targetDate = new Date(2026, 7, 12, 0, 0, 0); // месяц 7 = август
+
+            let timerId = null;
+            let isTimerFinished = false;
+            let isQuestRevealed = false;
+
+            function formatTime(totalSeconds) {
+                if (totalSeconds < 0) totalSeconds = 0;
+                const hrs = Math.floor(totalSeconds / 3600);
+                const mins = Math.floor((totalSeconds % 3600) / 60);
+                const secs = Math.floor(totalSeconds % 60);
+                return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            function updateTimer() {
+                const now = new Date();
+                let diff = (targetDate - now) / 1000;
+
+                if (diff <= 0) {
+                    if (timerId) {
+                        clearInterval(timerId);
+                        timerId = null;
+                    }
+                    timerDisplay.textContent = '00:00:00';
+                    if (!isTimerFinished) {
+                        isTimerFinished = true;
+                        timerDisplay.classList.add('hidden');
+                        btnWrapper.classList.add('active');
+                        btnStart.classList.add('show');
+                    }
+                    return;
+                }
+
+                timerDisplay.textContent = formatTime(diff);
+            }
+
+            function startTimer() {
+                if (timerId) return;
+                updateTimer();
+                timerId = setInterval(updateTimer, 500);
+            }
+
+            function handleStartClick() {
+                if (!isTimerFinished) return;
+                if (isQuestRevealed) return;
+
+                questMessage.classList.add('show');
+                btnStart.classList.remove('show');
+                startMessage.classList.add('show');
+                btnWrapper.classList.remove('active');
+
+                isQuestRevealed = true;
+            }
+
+            btnStart.addEventListener('click', handleStartClick);
+            btnStart.addEventListener('touchstart', function(e) {
+                // пассивный обработчик
+            }, { passive: true });
+
+            startTimer();
+        })();
+    </script>
+
+</body>
+</html>
